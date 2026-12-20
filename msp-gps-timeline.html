@@ -1861,6 +1861,66 @@ const ltAdd = ev => {
 };
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.ct-ev') && d.open) ltAdd(d); }, true);
 }
+{
+const hs = document.createElement('style');
+hs.textContent = `
+#top.hero{position:relative;overflow:hidden;border:1px solid var(--color-border-line);border-radius:calc(var(--cds-radius) + 4px);padding:clamp(22px,4vw,44px) clamp(18px,4vw,44px) clamp(20px,3vw,32px);margin:0 0 var(--cds-gap-lg);background:
+ radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--color-fg) 7%,transparent) 0%,transparent 60%),
+ linear-gradient(180deg,var(--color-panel),color-mix(in srgb,var(--color-panel) 80%,var(--color-bg,transparent)))}
+#top.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(color-mix(in srgb,var(--color-fg) 18%,transparent) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(115deg,transparent 45%,#000 100%);mask-image:linear-gradient(115deg,transparent 45%,#000 100%)}
+#top.hero>*{position:relative}
+.hero-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--color-fg-muted);margin:0 0 14px}
+.hero-eyebrow i{display:inline-block;width:22px;height:2px;background:#b3261e;border-radius:2px}
+#top.hero h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.015em;margin:0 0 14px;max-width:20ch;text-wrap:balance}
+#top.hero h1 em{font-style:italic;color:var(--color-fg-muted)}
+#top.hero .lede{font-size:clamp(16px,1.6vw,18px);line-height:1.55;max-width:62ch;margin:0 0 22px;color:var(--color-fg)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 22px;border-top:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line)}
+.hero-stats a{display:block;padding:12px 14px 12px 0;color:var(--color-fg);text-decoration:none!important}
+.hero-stats a+a{padding-left:14px;border-left:1px solid var(--color-border-line)}
+.hero-stats b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.05;font-variant-numeric:tabular-nums}
+.hero-stats span{display:block;font-size:12.5px;color:var(--color-fg-muted);margin-top:3px}
+.hero-stats a:hover span{color:var(--color-fg)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:8px}
+.hero-cta a{font-size:14px;font-weight:600;text-decoration:none!important;padding:9px 16px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg);background:var(--color-panel)}
+.hero-cta a.p{background:var(--color-fg);color:var(--color-panel);border-color:var(--color-fg)}
+.hero-cta a:hover{border-color:var(--color-fg)}
+.hero-note{font-size:12.5px;color:var(--color-fg-muted);margin:16px 0 0}
+.mt-golist{gap:10px!important}
+.mt-go{position:relative;padding:14px 34px 14px 16px!important;transition:border-color .15s,transform .15s}
+.mt-go::after{content:"→";position:absolute;right:14px;top:14px;color:var(--color-fg-muted);transition:transform .15s}
+.mt-go:hover::after{transform:translateX(3px);color:var(--color-fg)}
+.mt-go b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:19px}
+@media (max-width:700px){.hero-eyebrow .sep{display:none}.hero-eyebrow{gap:4px 10px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stats a:nth-child(3){border-left:0;padding-left:0}.hero-stats a:nth-child(n+3){border-top:1px solid var(--color-border-line)}#top.hero h1{max-width:none}}
+`;
+document.head.appendChild(hs);
+const top = document.getElementById('top');
+if (top && !top.classList.contains('hero')) {
+  top.classList.add('hero');
+  top.innerHTML =
+    '<p class="hero-eyebrow"><i></i><span>Commonwealth v. Karen Read</span><span class="sep" aria-hidden="true">·</span><span>The death of John O\u2019Keefe, Canton, Mass., Jan 29, 2022</span></p>' +
+    '<h1>The Karen Read case, <em>in the records</em></h1>' +
+    '<p class="lede">Police reports, trial and grand jury transcripts, phone and GPS data, lab files and video from the case, laid side by side, so you can see where the records agree and where they don\u2019t. Every entry names its source.</p>' +
+    '<div class="hero-stats">' +
+      '<a href="#timeline-tab"><b data-hs="ev">\u2014</b><span>timeline events</span></a>' +
+      '<a href="#witness-tab"><b data-hs="wt">\u2014</b><span>witnesses, statement by statement</span></a>' +
+      '<a href="#sources"><b data-hs="src">\u2014</b><span>reports and records checked</span></a>' +
+      '<a href="#keycard-tab"><b>300</b><span>Canton PD door swipes, Jan 29</span></a>' +
+    '</div>' +
+    '<div class="hero-cta"><a class="p" href="#timeline-tab">Explore the timeline</a><a href="#questions">Big questions</a><a href="#witness-tab">Witness statements</a><a href="#glossary">Glossary</a></div>' +
+    '<p class="hero-note">Codes: T = timeline entry, R = report or record, L = lab timeline entry.</p>';
+  const fill = () => {
+    const n = {
+      ev: document.querySelectorAll('details.ct-ev').length,
+      wt: document.querySelectorAll('details.wt').length,
+      src: document.querySelectorAll('#reports-vs tbody tr').length
+    };
+    let done = true;
+    for (const k in n) { const b = top.querySelector('[data-hs="' + k + '"]'); if (n[k] > 0) b.textContent = n[k].toLocaleString(); else done = false; }
+    return done;
+  };
+  let tries = 0; const t = setInterval(() => { if (fill() || ++tries > 40) clearInterval(t); }, 250);
+}
+}
 
 (function(){
   if (!window.L) return;
